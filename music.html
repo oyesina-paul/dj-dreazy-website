@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Music — DJ BLAZE</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<main>
+  <section class="page-hero grid-bg">
+    <div class="page-hero-glow" style="top:0;right:25%;background:rgba(0,245,255,0.05);"></div>
+    <div class="container">
+      <p class="eyebrow">Discography</p>
+      <h1 class="h-display h-xl split-text">Music</h1>
+    </div>
+  </section>
+
+  <section style="padding:40px 0;background:var(--surface);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);" id="streaming-section">
+    <div class="container">
+      <p class="footer-label">Stream On</p>
+      <div class="stream-links" id="stream-links"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="h-display h-lg" style="margin-bottom:56px;">All Releases</h2>
+      <div class="grid-releases" id="all-releases"></div>
+    </div>
+  </section>
+
+  <section class="section text-center" style="background:var(--surface);border-top:1px solid rgba(255,255,255,0.05);" id="podcast-section">
+    <div class="container">
+      <p class="eyebrow purple" style="justify-content:center;">Podcast</p>
+      <h2 class="h-display h-lg" style="margin-bottom:24px;">Tune In</h2>
+      <p style="color:var(--ink-2);font-size:14px;max-width:380px;margin:0 auto 40px;line-height:1.6;">
+        Subscribe for the latest mixes and sessions delivered straight to your ears.
+      </p>
+      <a href="#" id="podcast-link" target="_blank" rel="noopener noreferrer" class="btn-solid">Listen to Podcast</a>
+    </div>
+  </section>
+</main>
+
+<div id="footer-mount"></div>
+
+<script src="js/config.js"></script>
+<script src="js/components.js"></script>
+<script>
+  renderNavbar("music.html");
+  renderFooter();
+  document.title = `Music — ${DJ.name}`;
+
+  // Streaming links
+  const streamingMap = [
+    ["spotify", DJ.socials.spotify, "Spotify"],
+    ["youtube", DJ.socials.appleMusic ? null : null, "Apple Music"], // placeholder logic below
+  ];
+  const streams = [];
+  if (DJ.socials.spotify) streams.push(["spotify", DJ.socials.spotify, "Spotify"]);
+  if (DJ.socials.appleMusic) streams.push(["music", DJ.socials.appleMusic, "Apple Music"]);
+  if (DJ.socials.youtube) streams.push(["youtube", DJ.socials.youtube, "YouTube Music"]);
+
+  if (streams.length > 0) {
+    document.getElementById("stream-links").innerHTML = streams.map(([icon, url, label]) =>
+      `<a href="${url}" target="_blank" rel="noopener noreferrer" class="stream-link">${ICONS[icon]} ${label}</a>`
+    ).join("");
+  } else {
+    document.getElementById("streaming-section").style.display = "none";
+  }
+
+  // All releases
+  document.getElementById("all-releases").innerHTML = RELEASES.map(releaseCardHTML).join("");
+
+  // Podcast
+  if (DJ.socials.podcast) {
+    document.getElementById("podcast-link").href = DJ.socials.podcast;
+  } else {
+    document.getElementById("podcast-section").style.display = "none";
+  }
+
+  refreshReveal();
+</script>
+
+</body>
+</html>

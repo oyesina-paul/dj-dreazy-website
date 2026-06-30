@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tour Dates — DJ BLAZE</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<main>
+  <section class="page-hero grid-bg">
+    <div class="page-hero-glow" style="top:0;right:33%;background:rgba(0,245,255,0.05);"></div>
+    <div class="container">
+      <p class="eyebrow">Live</p>
+      <h1 class="h-display h-xl split-text">Tour Dates</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2 class="h-display h-lg" style="margin-bottom:56px;">Upcoming Shows</h2>
+      <div id="upcoming-shows"></div>
+    </div>
+  </section>
+
+  <section class="section" id="past-section" style="background:var(--surface);border-top:1px solid rgba(255,255,255,0.05);">
+    <div class="container" style="max-width:760px;">
+      <h2 class="h-display h-lg" style="margin-bottom:56px;">Past Shows</h2>
+      <div class="opacity-50" id="past-shows"></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-mount"></div>
+
+<script src="js/config.js"></script>
+<script src="js/components.js"></script>
+<script>
+  renderNavbar("tour.html");
+  renderFooter();
+  document.title = `Tour Dates — ${DJ.name}`;
+
+  const today = new Date();
+  const upcoming = TOUR_DATES.filter(d => new Date(d.date) >= today);
+  const past = TOUR_DATES.filter(d => new Date(d.date) < today).reverse();
+
+  if (upcoming.length > 0) {
+    document.getElementById("upcoming-shows").innerHTML = upcoming.map(tourRowHTML).join("");
+  } else {
+    document.getElementById("upcoming-shows").innerHTML = `
+      <div style="padding:80px 0;text-align:center;border:1px solid rgba(255,255,255,0.05);">
+        <p style="color:var(--ink-3);font-family:var(--font-mono);font-size:14px;">No upcoming shows scheduled.</p>
+        <p style="color:var(--ink-3);font-family:var(--font-mono);font-size:12px;margin-top:8px;">Check back soon.</p>
+      </div>
+    `;
+  }
+
+  if (past.length > 0) {
+    document.getElementById("past-shows").innerHTML = past.map(tourRowHTML).join("");
+  } else {
+    document.getElementById("past-section").style.display = "none";
+  }
+
+  refreshReveal();
+</script>
+
+</body>
+</html>

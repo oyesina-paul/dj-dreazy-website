@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Videos — DJ BLAZE</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<main>
+  <section class="page-hero grid-bg">
+    <div class="page-hero-glow" style="top:0;left:25%;background:rgba(155,92,255,0.05);"></div>
+    <div class="container">
+      <p class="eyebrow purple">Video Mixes</p>
+      <h1 class="h-display h-xl split-text">Watch</h1>
+    </div>
+  </section>
+
+  <section class="filter-bar">
+    <div class="container">
+      <div class="filter-pills" id="filter-pills"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3" id="video-grid"></div>
+      <p id="no-results" style="display:none;text-align:center;color:var(--ink-3);font-family:var(--font-mono);font-size:14px;padding:80px 0;">
+        No videos found for this genre.
+      </p>
+    </div>
+  </section>
+</main>
+
+<div id="footer-mount"></div>
+
+<script src="js/config.js"></script>
+<script src="js/components.js"></script>
+<script>
+  renderNavbar("videos.html");
+  renderFooter();
+  document.title = `Videos — ${DJ.name}`;
+
+  const allGenres = ["All", ...new Set(VIDEO_MIXES.flatMap(v => v.genres))];
+  let activeGenre = "All";
+
+  function renderPills() {
+    document.getElementById("filter-pills").innerHTML = allGenres.map(g =>
+      `<button class="filter-pill ${g === activeGenre ? 'active' : ''}" data-genre="${g}">${g}</button>`
+    ).join("");
+
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeGenre = btn.dataset.genre;
+        renderPills();
+        renderVideos();
+      });
+    });
+  }
+
+  function renderVideos() {
+    const filtered = activeGenre === "All"
+      ? VIDEO_MIXES
+      : VIDEO_MIXES.filter(v => v.genres.includes(activeGenre));
+
+    const grid = document.getElementById("video-grid");
+    const noResults = document.getElementById("no-results");
+
+    if (filtered.length === 0) {
+      grid.innerHTML = "";
+      noResults.style.display = "block";
+    } else {
+      noResults.style.display = "none";
+      grid.innerHTML = filtered.map(videoCardHTML).join("");
+      refreshReveal();
+    }
+  }
+
+  renderPills();
+  renderVideos();
+</script>
+
+</body>
+</html>

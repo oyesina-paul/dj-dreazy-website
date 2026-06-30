@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DJ BLAZE — Official Website</title>
+<meta name="description" content="Official DJ Blaze website — World Champion DJ delivering mixes, music & live shows." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero grid-bg">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow">Official Website</p>
+
+      <h1 class="glitch h-display h-hero" data-text="DJ BLAZE" id="hero-name">DJ BLAZE</h1>
+
+      <div class="hero-stats" id="hero-stats"></div>
+
+      <div class="hero-cta">
+        <a href="videos.html" class="btn-solid">Watch Mixes</a>
+        <a href="tour.html" class="btn-outline">Tour Dates</a>
+      </div>
+
+      <div class="hero-socials" id="hero-socials"></div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <span id="scroll-arrow"></span>
+    </div>
+
+    <div class="hero-fade"></div>
+  </section>
+
+  <!-- LATEST MIXES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">— Fresh Drops</p>
+          <h2 class="h-display h-lg">Latest Mixes</h2>
+        </div>
+        <a href="videos.html" class="section-link">All Videos</a>
+      </div>
+      <div class="grid-3" id="home-videos"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee" id="marquee"></div>
+  </div>
+
+  <!-- RELEASES -->
+  <section class="section" style="background:var(--surface);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow purple">— Discography</p>
+          <h2 class="h-display h-lg">Music</h2>
+        </div>
+        <a href="music.html" class="section-link">Full Discography</a>
+      </div>
+      <div class="grid-releases" id="home-releases"></div>
+    </div>
+  </section>
+
+  <!-- TOUR -->
+  <section class="section" id="tour-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">— Live</p>
+          <h2 class="h-display h-lg">Upcoming Shows</h2>
+        </div>
+        <a href="tour.html" class="section-link">Full Calendar</a>
+      </div>
+      <div style="max-width:760px;" id="home-tour"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="grid-bg" style="position:absolute;inset:0;opacity:0.5;"></div>
+    <div class="cta-bg-text"><p>BOOK</p></div>
+    <div class="cta-content">
+      <p class="eyebrow" style="justify-content:center;" id="cta-eyebrow"></p>
+      <h2 class="h-display h-xl" style="margin-bottom:16px;">Let's Make It<br /><span class="split-text">Happen.</span></h2>
+      <p class="desc">Available for clubs, festivals, private events, and brand partnerships. Reach out to the booking team.</p>
+      <a href="contact.html" class="btn-solid">Get In Touch</a>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-mount"></div>
+
+<script src="js/config.js"></script>
+<script src="js/components.js"></script>
+<script>
+  renderNavbar("index.html");
+  renderFooter();
+
+  // Hero name
+  document.getElementById("hero-name").textContent = DJ.name;
+  document.getElementById("hero-name").setAttribute("data-text", DJ.name);
+
+  // Hero stats
+  document.getElementById("hero-stats").innerHTML = DJ.heroStats.map(s => `
+    <div class="hero-stat">
+      <span class="hero-stat-val split-text">${s.value}</span>
+      <span class="hero-stat-label">${s.label}</span>
+    </div>
+  `).join("");
+
+  // Hero socials
+  const socialLabels = { instagram: "IG", twitter: "X", youtube: "YT", tiktok: "TK" };
+  document.getElementById("hero-socials").innerHTML = getSocialIcons()
+    .filter(([key]) => socialLabels[key])
+    .map(([key, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${ICONS[key]}<span>${socialLabels[key]}</span></a>`)
+    .join("");
+
+  // Scroll hint arrow
+  document.getElementById("scroll-arrow").innerHTML = ICONS.arrowDown;
+
+  // Latest videos (3)
+  document.getElementById("home-videos").innerHTML = VIDEO_MIXES.slice(0, 3).map(videoCardHTML).join("");
+
+  // Marquee
+  const marqueeItem = `<span>${DJ.name}<span class="sep split-text">✦</span></span>`;
+  document.getElementById("marquee").innerHTML = marqueeItem.repeat(8);
+
+  // Releases (6)
+  document.getElementById("home-releases").innerHTML = RELEASES.slice(0, 6).map(releaseCardHTML).join("");
+
+  // Upcoming tour (5)
+  const upcoming = TOUR_DATES.filter(d => new Date(d.date) >= new Date()).slice(0, 5);
+  if (upcoming.length > 0) {
+    document.getElementById("home-tour").innerHTML = upcoming.map(tourRowHTML).join("");
+  } else {
+    document.getElementById("tour-section").style.display = "none";
+  }
+
+  document.getElementById("cta-eyebrow").textContent = `Book ${DJ.name}`;
+
+  refreshReveal();
+</script>
+
+</body>
+</html>

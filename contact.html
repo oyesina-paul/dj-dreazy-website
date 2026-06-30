@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — DJ BLAZE</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<main>
+  <section class="page-hero grid-bg">
+    <div class="page-hero-glow" style="top:0;left:33%;background:rgba(155,92,255,0.05);"></div>
+    <div class="container">
+      <p class="eyebrow purple">Get In Touch</p>
+      <h1 class="h-display h-xl split-text">Contact</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div>
+          <h2 class="h-display h-lg" style="margin-bottom:40px;">Work With Us</h2>
+          <div id="booking-cards"></div>
+
+          <div style="padding-top:16px;">
+            <p class="footer-label">Follow on Social</p>
+            <div class="footer-socials" id="contact-socials"></div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="h-display h-lg" style="margin-bottom:40px;">Send a Message</h2>
+
+          <div id="form-success" class="form-success" style="display:none;">
+            <p class="title split-text">Message Sent!</p>
+            <p>Your mail app should have opened. We'll get back to you soon.</p>
+          </div>
+
+          <form id="contact-form">
+            <div class="form-row">
+              <div>
+                <label class="form-label">Name</label>
+                <input type="text" id="f-name" class="form-input" placeholder="Your name" required />
+              </div>
+              <div>
+                <label class="form-label">Email</label>
+                <input type="email" id="f-email" class="form-input" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" id="f-subject" class="form-input" placeholder="Booking inquiry, event, collaboration..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea id="f-message" class="form-textarea" rows="6" placeholder="Tell us about your event, venue, date, and what you're looking for..." required></textarea>
+            </div>
+            <button type="submit" class="btn-solid btn-full">Send Message</button>
+            <p class="form-note">This will open your mail app to send the email.</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-mount"></div>
+
+<script src="js/config.js"></script>
+<script src="js/components.js"></script>
+<script>
+  renderNavbar("contact.html");
+  renderFooter();
+  document.title = `Contact — ${DJ.name}`;
+
+  // Booking cards
+  let cardsHTML = `
+    <div class="booking-card reveal">
+      <p class="role">General Bookings</p>
+      <p class="name">${DJ.booking.general.name}</p>
+      <a href="mailto:${DJ.booking.general.email}" class="email">${ICONS.mail} ${DJ.booking.general.email}</a>
+    </div>
+  `;
+  if (DJ.booking.northAmerica) {
+    cardsHTML += `
+      <div class="booking-card reveal">
+        <p class="role purple">North America</p>
+        <p class="name">${DJ.booking.northAmerica.name}</p>
+        <a href="mailto:${DJ.booking.northAmerica.email}" class="email">${ICONS.mail} ${DJ.booking.northAmerica.email}</a>
+      </div>
+    `;
+  }
+  if (DJ.booking.europe) {
+    cardsHTML += `
+      <div class="booking-card reveal">
+        <p class="role">Europe</p>
+        <p class="name">${DJ.booking.europe.name}</p>
+        <a href="mailto:${DJ.booking.europe.email}" class="email">${ICONS.mail} ${DJ.booking.europe.email}</a>
+      </div>
+    `;
+  }
+  document.getElementById("booking-cards").innerHTML = cardsHTML;
+
+  // Socials
+  const csKeys = ["instagram", "twitter"];
+  document.getElementById("contact-socials").innerHTML = getSocialIcons()
+    .filter(([key]) => csKeys.includes(key))
+    .map(([key, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${ICONS[key]}</a>`)
+    .join("");
+
+  // Form submit -> mailto
+  document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("f-name").value;
+    const email = document.getElementById("f-email").value;
+    const subject = document.getElementById("f-subject").value || "Booking Inquiry";
+    const message = document.getElementById("f-message").value;
+
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const mailto = `mailto:${DJ.booking.general.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+
+    document.getElementById("contact-form").style.display = "none";
+    document.getElementById("form-success").style.display = "block";
+  });
+
+  refreshReveal();
+</script>
+
+</body>
+</html>

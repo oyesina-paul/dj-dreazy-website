@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — DJ BLAZE</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<main>
+  <section class="page-hero grid-bg">
+    <div class="page-hero-glow" style="bottom:0;left:33%;background:rgba(155,92,255,0.05);"></div>
+    <div class="container">
+      <p class="eyebrow purple">The Story</p>
+      <h1 class="h-display h-xl">About <span class="split-text" id="dj-name-about"></span></h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photo reveal">
+          <div class="about-photo-placeholder">
+            <p>Replace with DJ photo</p>
+            <code>images/dj-photo.jpg</code>
+          </div>
+          <div class="about-corner-tl"></div>
+          <div class="about-corner-br"></div>
+          <div class="about-bottom-bar"></div>
+        </div>
+        <div class="about-bio reveal">
+          <p class="eyebrow">Biography</p>
+          <div id="bio-text"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);">
+    <div class="container">
+      <div class="stats-grid" id="stats-grid"></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-mount"></div>
+
+<script src="js/config.js"></script>
+<script src="js/components.js"></script>
+<script>
+  renderNavbar("about.html");
+  renderFooter();
+
+  document.getElementById("dj-name-about").textContent = DJ.name;
+  document.title = `About — ${DJ.name}`;
+
+  document.getElementById("bio-text").innerHTML = DJ.bio.map(p => `<p>${p}</p>`).join("");
+
+  document.getElementById("stats-grid").innerHTML = ACCOLADES.map(a => `
+    <div class="stat-box reveal">
+      <p class="stat-val split-text">${a.stat}</p>
+      <p class="stat-label">${a.label}</p>
+    </div>
+  `).join("");
+
+  refreshReveal();
+</script>
+
+</body>
+</html>
